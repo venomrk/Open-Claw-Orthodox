@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OC-O Control Center | Multi-Agent Security Dashboard</title>
+    <meta name="description" content="Open-Claw Orthodox v2.0 - Agent Control Center and Security Monitoring Terminal">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="terminal-theme">
+    <div class="scanline"></div>
+    <div class="noise"></div>
+
+    <!-- Header -->
+    <header class="hud-header">
+        <div class="hud-top-bar">
+            <div class="system-brand">
+                <span class="brand-prefix">OPEN-CLAW</span>
+                <span class="brand-suffix">ORTHODOX</span>
+                <span class="system-v">v2.0.4</span>
+            </div>
+            <div class="system-metrics">
+                <div class="metric">
+                    <span class="metric-label">UPTIME</span>
+                    <span class="metric-value" id="uptimeCounter">00:00:00</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">SEC_GATES</span>
+                    <span class="metric-value" id="secGatesLabel">FAIL-CLOSED</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">NETWORK</span>
+                    <span class="metric-value" id="vpnStatus">VPN: ACTIVE</span>
+                </div>
+            </div>
+            <div class="hud-clock" id="hudClock">00:00:00</div>
+        </div>
+        <div class="hud-divider"></div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- LEFT SIDEBAR -->
+        <aside class="dashboard-sidebar">
+            <!-- Feature Toggles Panel -->
+            <section class="hud-panel feature-toggles">
+                <div class="panel-header">
+                    <h2 class="panel-title">FEATURE_CONTROL</h2>
+                    <span class="pulse-dot"></span>
+                </div>
+                <div class="toggle-list">
+                    <div class="toggle-row">
+                        <label>GATE_1: PII_DETECT</label>
+                        <label class="switch"><input type="checkbox" id="toggleGate1" checked><span
+                                class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <label>GATE_2: POLICY_EN</label>
+                        <label class="switch"><input type="checkbox" id="toggleGate2" checked><span
+                                class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <label>SANITIZER</label>
+                        <label class="switch"><input type="checkbox" id="toggleSanitize" checked><span
+                                class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <label>VPN_MONITOR</label>
+                        <label class="switch"><input type="checkbox" id="toggleVPN" checked><span
+                                class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <label>AUDIT_CHAIN</label>
+                        <label class="switch"><input type="checkbox" id="toggleAudit" checked><span
+                                class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <label>PARALLEL_EXEC</label>
+                        <label class="switch"><input type="checkbox" id="toggleParallel" checked><span
+                                class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <label>STRICT_MODE</label>
+                        <label class="switch"><input type="checkbox" id="toggleStrict" checked><span
+                                class="slider"></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Integrity -->
+            <section class="hud-panel system-status">
+                <div class="panel-header">
+                    <h2 class="panel-title">SYSTEM_INTEGRITY</h2>
+                </div>
+                <div class="integrity-bars">
+                    <div class="bar-group">
+                        <label>BRAIN_LOAD</label>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="barBrain" style="width:42%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <label>SECURITY_SYN</label>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="barSecurity" style="width:98%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <label>AUDIT_CHAIN</label>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="barAudit" style="width:100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Objective Input -->
+            <section class="hud-panel command-input">
+                <div class="panel-header">
+                    <h2 class="panel-title">INPUT_INITIALIZE</h2>
+                </div>
+                <div class="input-wrapper">
+                    <textarea id="objectiveInput" placeholder="ENTER OBJECTIVE... (Ctrl+Enter to deploy)"></textarea>
+                    <button id="deployBtn" class="hud-btn btn-deploy">
+                        <span>DEPLOY_AGENTS</span>
+                    </button>
+                </div>
+            </section>
+        </aside>
+
+        <!-- CENTER: Agent Matrix -->
+        <section class="agent-matrix-container">
+            <div class="hud-panel matrix-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">AGENT_MATRIX_ORCHESTRATION</h2>
+                    <div class="matrix-stats" id="matrixStats">
+                        <span>WORKERS: 6</span>
+                        <span>STATE: READY</span>
+                    </div>
+                </div>
+                <div class="matrix-grid" id="agentMatrix">
+                    <div class="agent-card" id="agent-brain">
+                        <div class="agent-icon icon-brain">🧠</div>
+                        <div class="agent-info">
+                            <span class="agent-name">BRAIN_AGENT</span>
+                            <span class="agent-task">ORCHESTRATING</span>
+                        </div>
+                        <div class="agent-status status-active">ACTIVE</div>
+                    </div>
+                    <div class="agent-card" id="agent-research">
+                        <div class="agent-icon icon-research">🔍</div>
+                        <div class="agent-info">
+                            <span class="agent-name">RESEARCH_W_01</span>
+                            <span class="agent-task">WAITING</span>
+                        </div>
+                        <div class="agent-status status-idle">IDLE</div>
+                    </div>
+                    <div class="agent-card" id="agent-code">
+                        <div class="agent-icon icon-code">💻</div>
+                        <div class="agent-info">
+                            <span class="agent-name">CODE_W_01</span>
+                            <span class="agent-task">WAITING</span>
+                        </div>
+                        <div class="agent-status status-idle">IDLE</div>
+                    </div>
+                    <div class="agent-card" id="agent-security">
+                        <div class="agent-icon icon-security">🛡️</div>
+                        <div class="agent-info">
+                            <span class="agent-name">SECURITY_W_01</span>
+                            <span class="agent-task">WAITING</span>
+                        </div>
+                        <div class="agent-status status-idle">IDLE</div>
+                    </div>
+                    <div class="agent-card" id="agent-data">
+                        <div class="agent-icon icon-data">📊</div>
+                        <div class="agent-info">
+                            <span class="agent-name">DATA_W_01</span>
+                            <span class="agent-task">WAITING</span>
+                        </div>
+                        <div class="agent-status status-idle">IDLE</div>
+                    </div>
+                    <div class="agent-card" id="agent-validation">
+                        <div class="agent-icon icon-validation">✅</div>
+                        <div class="agent-info">
+                            <span class="agent-name">VALIDATION_W_01</span>
+                            <span class="agent-task">WAITING</span>
+                        </div>
+                        <div class="agent-status status-idle">IDLE</div>
+                    </div>
+                </div>
+
+                <!-- Gate Terminal Feed -->
+                <div class="simulation-visualizer">
+                    <div class="vis-header">GATE_INSPECTION_LIVE_FEED</div>
+                    <div class="vis-terminal" id="gateTerminal">
+                        <div class="terminal-line sys-line">> SYS_BOOT: LOADING KERNEL...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Audit Log & Output -->
+        <aside class="dashboard-right">
+            <section class="hud-panel audit-log">
+                <div class="panel-header">
+                    <h2 class="panel-title">IMMUTABLE_AUDIT_LOG</h2>
+                    <button class="small-btn" id="clearLogBtn">CLR</button>
+                </div>
+                <div class="log-container" id="auditLog"></div>
+            </section>
+
+            <section class="hud-panel output-synthesis">
+                <div class="panel-header">
+                    <h2 class="panel-title">OUTPUT_SYNTHESIS</h2>
+                </div>
+                <div class="output-preview" id="finalOutput">
+                    <div class="placeholder-text">AWAITING_DEPLOYMENT...</div>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="hud-footer">
+        <div class="footer-left">ENCRYPTED_LINK: AES-256-GCM</div>
+        <div class="footer-center">AUTHORIZED_PERSONNEL_ONLY</div>
+        <div class="footer-right">&copy; 2026 OPEN-CLAW INDUSTRIES</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
